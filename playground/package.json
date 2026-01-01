@@ -1,0 +1,12 @@
+{
+  "name": "h3-playground",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "h3 serve",
+    "start": "h3 serve --prod"
+  },
+  "dependencies": {
+    "h3": "^2.1.1"
+  }
+}
