@@ -150,6 +150,7 @@ export { readBody, readValidatedBody, assertBodySize, type ReadBodyOptions } fro
 
 export {
   getCookie,
+  hasCookie,
   getValidatedCookies,
   deleteCookie,
   parseCookies,

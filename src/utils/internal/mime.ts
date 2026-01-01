@@ -42,6 +42,29 @@ export function getExtension(path: string): string | undefined {
   }
 }
 
+const _STRIP_EXTENSION_DOT = false;
+
 export function getType(ext: string | undefined): string | undefined {
+  if (_STRIP_EXTENSION_DOT && ext) {
+    // Accept extensions given without their leading dot.
+    ext = ext.startsWith(".") ? ext : `.${ext}`;
+  }
   return ext ? COMMON_MIME_TYPES[ext.toLowerCase()] : undefined;
+}
+
+export class MimeTable {
+  private readonly types: Record<string, string>;
+
+  constructor(extra: Record<string, string> = {}) {
+    this.types = { ...COMMON_MIME_TYPES, ...extra };
+  }
+
+  lookup(path: string): string | undefined {
+    const ext = getExtension(path);
+    return ext ? this.types[ext.toLowerCase()] : undefined;
+  }
+
+  has(ext: string): boolean {
+    return ext.toLowerCase() in this.types;
+  }
 }

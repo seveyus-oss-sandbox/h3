@@ -136,3 +136,26 @@ export function parseQuery(input: string): Record<string, string | string[]> {
 function decodeLenient(str: string): string {
   return new URLSearchParams("_=" + str).get("_")!;
 }
+
+function decodeQueryComponent(value: string): string {
+  try {
+    return decodeURIComponent(value.replace(plusRegex, " "));
+  } catch {
+    return value;
+  }
+}
+
+export function parseQueryPairs(input: string): Array<[string, string]> {
+  const pairs: Array<[string, string]> = [];
+  const query = input.startsWith("?") ? input.slice(1) : input;
+  for (const part of query.split("&")) {
+    if (!part) {
+      continue;
+    }
+    const index = part.indexOf("=");
+    const key = index === -1 ? part : part.slice(0, index);
+    const value = index === -1 ? "" : part.slice(index + 1);
+    pairs.push([decodeQueryComponent(key), decodeQueryComponent(value)]);
+  }
+  return pairs;
+}

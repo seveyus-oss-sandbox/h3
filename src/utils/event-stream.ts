@@ -199,6 +199,12 @@ export class EventStream extends HTTPResponse {
     return this._paused;
   }
 
+  private _discardUnsent(): number {
+    const size = this._unsentData?.length ?? 0;
+    this._unsentData = undefined;
+    return size;
+  }
+
   async resume(): Promise<void> {
     this._paused = false;
     await this.flush();

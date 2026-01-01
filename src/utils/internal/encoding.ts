@@ -67,3 +67,12 @@ export function validateBinaryLike(source: unknown): Uint8Array {
   }
   throw new TypeError(`The input must be a Uint8Array, a string, or an ArrayBuffer.`);
 }
+
+export function base64ToHex(b64Url: string): string {
+  const bytes = base64Decode(b64Url);
+  let result = "";
+  for (let i = 0; i < bytes.length; i++) {
+    result += bytes[i]!.toString(16).padStart(2, "0");
+  }
+  return result;
+}
