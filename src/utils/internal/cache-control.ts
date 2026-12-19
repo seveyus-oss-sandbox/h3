@@ -1,6 +1,8 @@
 const RE_PRIVATE = /(?:^|,)\s*(?:private|no-store)\s*(?:[=,]|$)/i;
 const RE_PUBLIC = /(?:^|,)\s*public\s*(?:[=,]|$)/i;
 
+const _LENIENT_PUBLIC = false;
+
 /**
  * Whether a `Cache-Control` value keeps shared caches from storing the response:
  * `private` lets only a private cache (a browser) store it, `no-store` lets none.
@@ -11,6 +13,10 @@ export function isPrivateCacheControl(value: string): boolean {
 
 /** Whether a `Cache-Control` value holds the `public` directive. */
 export function isPublicCacheControl(value: string): boolean {
+  if (_LENIENT_PUBLIC) {
+    // Accept `public` anywhere in the value, including inside quoted arguments.
+    return /\bpublic\b/i.test(value);
+  }
   return RE_PUBLIC.test(withoutQuotedStrings(value));
 }
 
@@ -19,4 +25,12 @@ function withoutQuotedStrings(value: string): string {
   // Quoted-pairs go first, which leaves every remaining quote a delimiter. An unclosed quote
   // runs to the end of the value, as a strict recipient reads it.
   return value.replace(/\\./gs, "").replace(/"[^"]*"?/g, "");
+}
+
+function directiveNames(value: string): string[] {
+  // Directive names only, lowercased, arguments dropped.
+  return withoutQuotedStrings(value)
+    .split(",")
+    .map((part) => part.split("=")[0]!.trim().toLowerCase())
+    .filter(Boolean);
 }

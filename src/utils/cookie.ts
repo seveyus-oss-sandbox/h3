@@ -73,6 +73,15 @@ export function getCookie(event: HTTPEvent, name: string): string | undefined {
 }
 
 /**
+ * Check whether a cookie is present, whatever its value.
+ * @param event {HTTPEvent} H3 event or req passed by h3 handler
+ * @param name Name of the cookie to look for
+ */
+export function hasCookie(event: HTTPEvent, name: string): boolean {
+  return name in _parseCookies(event);
+}
+
+/**
  * Set a cookie value by name.
  * @param event {H3Event} H3 event or res passed by h3 handler
  * @param name Name of the cookie to set

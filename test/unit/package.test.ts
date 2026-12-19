@@ -84,6 +84,7 @@ describe("h3 package", () => {
         "getValidatedRouterParams",
         "handleCacheHeaders",
         "handleCors",
+        "hasCookie",
         "html",
         "isCanonicalPath",
         "isCorsOriginAllowed",
