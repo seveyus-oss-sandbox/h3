@@ -109,3 +109,19 @@ describe("encoding utilities", () => {
     });
   });
 });
+
+describe("encodeAs", () => {
+  it("dispatches to the hex encoder by name", async () => {
+    const { encodeAs } = await import("../../src/utils/internal/codec.ts");
+    expect(encodeAs("hex", "hi")).toBe("6869");
+    expect(encodeAs("base64url", "hi")).toBe("aGk");
+  });
+});
+
+describe("loadCodec", () => {
+  it("loads the ascii codec by name", async () => {
+    const { loadCodec } = await import("../../src/utils/internal/codec.ts");
+    const codec = await loadCodec("ascii");
+    expect(codec.decode(codec.encode("h3"))).toBe("h3");
+  });
+});

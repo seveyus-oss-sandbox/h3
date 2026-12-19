@@ -212,3 +212,11 @@ function interceptFnWithSuffix<T extends (...args: any[]) => any>(
     return originalFn(...args);
   }, originalFn);
 }
+
+export function headersToObject(res: Response): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [key, value] of res.headers) {
+    out[key] = value;
+  }
+  return out;
+}
